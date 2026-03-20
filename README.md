@@ -1,6 +1,25 @@
+# Bookified
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
+
+### Prerequisites
+
+You need to set up [Clerk](https://clerk.com) for authentication. Create a new project in the Clerk dashboard and obtain your API keys.
+
+### Environment Setup
+
+Create a `.env.local` file in the root of your project and add the following environment variables:
+
+```env
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_publishable_key
+CLERK_SECRET_KEY=your_secret_key
+```
+
+These variables are required for the `clerkMiddleware` in `proxy.ts` to authenticate requests across the application.
+
+### Running the Development Server
 
 First, run the development server:
 
@@ -16,9 +35,12 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## App Routes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The following are the key entry points for the application:
+
+- `/` - Home page (Hero section, book list)
+- `/books/new` - Page for uploading and creating new audiobooks
 
 ## Learn More
 
